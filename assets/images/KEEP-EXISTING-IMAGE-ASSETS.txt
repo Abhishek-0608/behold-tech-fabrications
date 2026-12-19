@@ -1,0 +1,4 @@
+Keep your existing BTF assets/images files here.
+The image files were not part of this upload batch, so this package does not replace them.
+Expected images include transparent.png, the BTF logo SVG, the product-category images,
+and the solutions images referenced by the page HTML.
