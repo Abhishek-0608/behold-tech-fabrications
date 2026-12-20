@@ -1708,38 +1708,80 @@ img {
     transition: width .35s ease;
 }
 
-/* CENTER IMAGE */
+
+/* CENTER MAIN PRODUCT IMAGE */
 
 .btf-product-image-wrap {
     position: relative;
+    width: 100%;
     min-width: 0;
     height: 520px;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
 }
 
 .btf-product-glow {
     position: absolute;
-    width: 85%;
-    height: 75%;
+    width: 75%;
+    height: 70%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     border-radius: 50%;
     background: rgba(0, 184, 200, .12);
     filter: blur(55px);
+    pointer-events: none;
 }
 
 .btf-main-product-image {
-    position: relative;
+    position: absolute;
     z-index: 1;
-    width: 100%;
-    height: 100%;
+    width: 90%;
+    height: 90%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     object-fit: contain;
-    transition: opacity .25s ease, transform .4s ease;
+    object-position: center;
+    display: block;
+    transition: opacity .25s ease;
 }
 
 .btf-main-product-image.changing {
     opacity: 0;
-    transform: translateY(10px);
+}
+
+/* ARROWS */
+
+.btf-carousel-arrow {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #101A35;
+    box-shadow: 0 5px 20px rgba(16, 26, 53, .12);
+    font-size: 28px;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.btf-carousel-arrow:hover {
+    background: #00B8C8;
+}
+
+.btf-prev {
+    left: 12px;
+}
+
+.btf-next {
+    right: 12px;
 }
 
 /* ARROWS */
@@ -3459,5 +3501,72 @@ img {
     .btf-loader-fill {
         animation: none !important;
         transition: none !important;
+    }
+}
+
+/* BTF PREMIUM PRODUCT MOTION */
+
+.btf-main-product-image {
+    transform-origin: center;
+    will-change: transform, opacity;
+}
+
+.btf-product-glow {
+    will-change: transform, opacity;
+}
+
+.btf-category {
+    transition:
+        background .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.btf-category:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(16, 26, 53, .09);
+}
+
+.btf-category.active {
+    box-shadow: 0 10px 28px rgba(0, 184, 200, .10);
+}
+
+.btf-product-info h2,
+.btf-product-info p {
+    will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btf-category {
+        transition: none;
+    }
+}
+
+/* BTF CINEMATIC PRODUCT ZOOM */
+
+.btf-main-product-image {
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+.btf-product-glow {
+    transition: transform .7s ease, opacity .7s ease;
+}
+
+.btf-category {
+    transition:
+        background .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.btf-category:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(16, 26, 53, .08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btf-category {
+        transition: none;
     }
 }

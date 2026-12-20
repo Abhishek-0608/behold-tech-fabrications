@@ -1,80 +1,4 @@
 
-// =====================================
-// BTF - DYNAMIC ISLAND NAVIGATION
-// =====================================
-
-const island = document.getElementById("dynamicIsland");
-const islandToggle = document.getElementById("islandToggle");
-
-if (island) {
-
-    // Open navbar when logo is tapped
-    const brand = island.querySelector(".island-brand");
-
-    brand.addEventListener("click", function (event) {
-
-        if (!island.classList.contains("expanded")) {
-            event.preventDefault();
-            island.classList.add("expanded");
-
-            if (islandToggle) {
-                islandToggle.setAttribute("aria-expanded", "true");
-            }
-        }
-
-    });
-
-    // Mobile close button
-    if (islandToggle) {
-
-        islandToggle.addEventListener("click", function (event) {
-            event.preventDefault();
-            event.stopPropagation();
-
-            const isOpen = island.classList.contains("expanded");
-
-            island.classList.toggle("expanded", !isOpen);
-            islandToggle.setAttribute("aria-expanded", String(!isOpen));
-        });
-
-    }
-
-    // Close when clicking outside
-    document.addEventListener("click", function (event) {
-
-        if (!island.contains(event.target)) {
-            island.classList.remove("expanded");
-
-            if (islandToggle) {
-                islandToggle.setAttribute("aria-expanded", "false");
-            }
-        }
-
-    });
-
-    // Close after selecting a navigation link
-    island.querySelectorAll(".island-link").forEach(function (link) {
-
-        link.addEventListener("click", function () {
-            island.classList.remove("expanded");
-
-            if (islandToggle) {
-                islandToggle.setAttribute("aria-expanded", "false");
-            }
-        });
-
-    });
-
-}
-
-// Footer year
-const footerYear = document.getElementById("footer-year");
-
-if (footerYear) {
-    footerYear.textContent = new Date().getFullYear();
-}
-
-
 /* ======================================
    BTF PRODUCT CAROUSEL
 ====================================== */
@@ -103,7 +27,7 @@ if (footerYear) {
             key: "powder",
             title: "Filling<br>Machines<span>.</span>",
             description: "Precision filling solutions for powder, liquid and granules.",
-            image: "assets/images/powder-filling.png",
+            image: "assets/images/liquid-filling.png",
             alt: "Industrial filling machine"
         },
         {
@@ -131,9 +55,12 @@ if (footerYear) {
 
     let currentIndex = 0;
     let selectedProduct = products[0].key;
+    let productTimeline = null;
 
 
-    // CHANGE FEATURED PRODUCT
+    /* ======================================
+       CHANGE FEATURED PRODUCT
+    ====================================== */
 
     function showProduct(index) {
 
@@ -144,42 +71,22 @@ if (footerYear) {
 
         selectedProduct = product.key;
 
-        mainImage.classList.add("changing");
-
-        window.setTimeout(() => {
-
-            mainImage.src = product.image;
-            mainImage.alt = product.alt;
-
-            title.innerHTML = product.title;
-            description.textContent = product.description;
-
-            mainImage.classList.remove("changing");
-
-        }, 180);
-
-
         // Update counter
-
         if (count) {
             count.textContent =
                 String(currentIndex + 1).padStart(2, "0");
         }
 
-
         // Update progress
-
         if (progress) {
             progress.style.width =
                 ((currentIndex + 1) / products.length * 100) + "%";
         }
 
-
         // Update active category
+        categories.forEach((category, i) => {
 
-        categories.forEach((category, index) => {
-
-            const active = index === currentIndex;
+            const active = i === currentIndex;
 
             category.classList.toggle("active", active);
 
@@ -190,10 +97,115 @@ if (footerYear) {
 
         });
 
+        // Stop any previous transition
+        if (productTimeline) {
+            productTimeline.kill();
+            productTimeline = null;
+        }
+
+        // Update content
+        const updateProduct = () => {
+
+            mainImage.src = product.image;
+            mainImage.alt = product.alt;
+
+            title.innerHTML = product.title;
+            description.textContent = product.description;
+
+        };
+
+        // Fallback if GSAP is unavailable
+        if (!window.gsap) {
+
+            updateProduct();
+
+            mainImage.classList.remove("changing");
+
+            return;
+        }
+
+        // Respect reduced-motion preferences
+        if (window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches) {
+
+            updateProduct();
+            return;
+        }
+
+        const gsap = window.gsap;
+
+        // CINEMATIC ZOOM TRANSITION
+        productTimeline = gsap.timeline({
+
+            onComplete: () => {
+                productTimeline = null;
+            }
+
+        });
+
+        // Old machine zooms out
+        productTimeline.to(mainImage, {
+
+            opacity: 0,
+            scale: 0.78,
+            duration: 0.3,
+            ease: "power2.in"
+
+        });
+
+        // Change machine and text
+        productTimeline.call(() => {
+
+            updateProduct();
+
+        });
+
+        // New machine zooms into position
+        productTimeline.fromTo(mainImage,
+
+            {
+                opacity: 0,
+                scale: 1.16
+            },
+
+            {
+                opacity: 1,
+                scale: 1,
+                duration: 0.75,
+                ease: "power3.out"
+            }
+
+        );
+
+        // Animate heading and description
+        productTimeline.fromTo(
+
+            [title, description],
+
+            {
+                opacity: 0,
+                y: 18
+            },
+
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.45,
+                stagger: 0.08,
+                ease: "power2.out"
+            },
+
+            "-=0.5"
+
+        );
+
     }
 
 
-    // CATEGORY BUTTONS
+    /* ======================================
+       CATEGORY BUTTONS
+    ====================================== */
 
     categories.forEach((category) => {
 
@@ -206,7 +218,9 @@ if (footerYear) {
     });
 
 
-    // PREVIOUS BUTTON
+    /* ======================================
+       PREVIOUS BUTTON
+    ====================================== */
 
     if (previous) {
 
@@ -219,7 +233,9 @@ if (footerYear) {
     }
 
 
-    // NEXT BUTTON
+    /* ======================================
+       NEXT BUTTON
+    ====================================== */
 
     if (next) {
 
@@ -232,7 +248,9 @@ if (footerYear) {
     }
 
 
-    // VIEW DETAILS BUTTON
+    /* ======================================
+       VIEW DETAILS BUTTON
+    ====================================== */
 
     if (viewDetailsButton) {
 
@@ -255,11 +273,40 @@ if (footerYear) {
     }
 
 
-    // INITIALISE FIRST PRODUCT
+    /* ======================================
+       INITIALISE FIRST PRODUCT
+    ====================================== */
 
-    showProduct(0);
+    // Set initial content without an entrance delay
+    mainImage.src = products[0].image;
+    mainImage.alt = products[0].alt;
+
+    title.innerHTML = products[0].title;
+    description.textContent = products[0].description;
+
+    if (count) {
+        count.textContent = "01";
+    }
+
+    if (progress) {
+        progress.style.width = "25%";
+    }
+
+    categories.forEach((category, i) => {
+
+        const active = i === 0;
+
+        category.classList.toggle("active", active);
+
+        category.setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+
+    });
 
 })();
+
 
 /* ======================================
    BTF PRODUCT DETAILS MODAL
@@ -270,8 +317,8 @@ if (footerYear) {
     const modal = document.getElementById("btfProductModal");
 
     if (!modal) {
-    return;
-}
+        return;
+    }
 
     const modalImage = document.getElementById("btfModalImage");
     const modalCategory = document.getElementById("btfModalCategory");
@@ -283,6 +330,11 @@ if (footerYear) {
     const modalSpecs = document.getElementById("btfModalSpecs");
     const modalEnquiry = document.getElementById("btfModalEnquiry");
 
+
+    /* ======================================
+       PRODUCT DETAILS DATA
+    ====================================== */
+
     const productDetails = {
 
         powder: {
@@ -290,19 +342,23 @@ if (footerYear) {
             title: "Powder Filling Machines",
             image: "assets/images/powder-filling.png",
             description: "Powder filling machinery for controlled filling and packaging applications.",
+
             capabilities: [
                 "Powder filling applications",
                 "Controlled filling configuration",
                 "Packaging-line integration",
                 "Application-based setup"
             ],
+
             applications: [
                 "Food powder packaging",
                 "Pharmaceutical powders",
                 "Nutritional products",
                 "Industrial powder products"
             ],
+
             why: "Discuss your product, packaging format and production requirements with BTF to explore a suitable machinery configuration.",
+
             specs: "Capacity, filling speed and accuracy depend on the selected machine configuration."
         },
 
@@ -311,19 +367,23 @@ if (footerYear) {
             title: "Tablet Counting Machines",
             image: "assets/images/tablet-counting.png",
             description: "Counting machinery for tablet and capsule counting applications.",
+
             capabilities: [
                 "Tablet counting",
                 "Capsule counting",
                 "Container filling integration",
                 "Packaging-line compatibility"
             ],
+
             applications: [
                 "Pharmaceutical packaging",
                 "Nutraceutical products",
                 "Tablet packaging",
                 "Capsule packaging"
             ],
+
             why: "Explore equipment based on your product format, counting requirements and packaging process.",
+
             specs: "Counting speed, accuracy and compatible product dimensions depend on the selected model."
         },
 
@@ -332,19 +392,23 @@ if (footerYear) {
             title: "Industrial Conveyor Systems",
             image: "assets/images/conveyor.png",
             description: "Conveyor solutions for material movement and production-line operations.",
+
             capabilities: [
                 "Material transportation",
                 "Production-line movement",
                 "Layout-based configurations",
                 "Machinery integration"
             ],
+
             applications: [
                 "Packaging lines",
                 "Manufacturing facilities",
                 "Material handling",
                 "Production workflows"
             ],
+
             why: "Explore conveyor configurations based on your material, available space and production flow.",
+
             specs: "Length, width, belt material, load capacity and speed depend on the conveyor type."
         },
 
@@ -353,39 +417,49 @@ if (footerYear) {
             title: "Fat Melting Machines",
             image: "assets/images/fat-melting.png",
             description: "Melting equipment for fat, chocolate and cream processing applications.",
+
             capabilities: [
                 "Fat melting applications",
                 "Chocolate melting",
                 "Cream processing",
                 "Application-based configuration"
             ],
+
             applications: [
                 "Food processing",
                 "Chocolate production",
                 "Cream preparation",
                 "Confectionery applications"
             ],
+
             why: "Discuss your material and production requirements with BTF to explore a suitable melting solution.",
+
             specs: "Capacity, temperature range and heating arrangement depend on the selected machine."
         }
 
     };
 
 
-    // OPEN PRODUCT POPUP
+    /* ======================================
+       OPEN PRODUCT POPUP
+    ====================================== */
 
     window.openBTFProductModal = function (productKey) {
 
         const product = productDetails[productKey];
 
-        if (!product) return;
+        if (!product) {
+            return;
+        }
 
         modalCategory.textContent = product.category;
         modalTitle.textContent = product.title;
         modalDescription.textContent = product.description;
 
-        modalImage.src = product.image;
-        modalImage.alt = product.title;
+        if (modalImage) {
+            modalImage.src = product.image;
+            modalImage.alt = product.title;
+        }
 
         modalWhy.textContent = product.why;
         modalSpecs.textContent = product.specs;
@@ -394,21 +468,30 @@ if (footerYear) {
         modalApplications.replaceChildren();
 
         product.capabilities.forEach(item => {
+
             const li = document.createElement("li");
+
             li.textContent = item;
+
             modalCapabilities.appendChild(li);
+
         });
 
         product.applications.forEach(item => {
+
             const li = document.createElement("li");
+
             li.textContent = item;
+
             modalApplications.appendChild(li);
+
         });
 
         modalEnquiry.href =
             "contact.html?product=" + encodeURIComponent(product.title);
 
         modal.classList.add("is-open");
+
         modal.setAttribute("aria-hidden", "false");
 
         document.body.style.overflow = "hidden";
@@ -416,30 +499,83 @@ if (footerYear) {
     };
 
 
-    // CLOSE POPUP
+    /* ======================================
+       CLOSE POPUP
+    ====================================== */
 
     function closeModal() {
 
         modal.classList.remove("is-open");
+
         modal.setAttribute("aria-hidden", "true");
 
         document.body.style.overflow = "";
 
     }
 
+
     modal.querySelectorAll("[data-modal-close]").forEach(button => {
+
         button.addEventListener("click", closeModal);
+
     });
+
 
     document.addEventListener("keydown", event => {
 
-        if (event.key === "Escape" &&
-            modal.classList.contains("is-open")) {
+        if (
+            event.key === "Escape" &&
+            modal.classList.contains("is-open")
+        ) {
 
             closeModal();
 
         }
 
     });
+
+/* ======================================
+   BTF GSAP SHOWCASE ENTRANCE
+====================================== */
+
+if (window.gsap) {
+
+    const gsap = window.gsap;
+
+    const intro = gsap.timeline({
+        defaults: {
+            ease: "power3.out"
+        }
+    });
+
+    intro.from(".btf-product-info", {
+        opacity: 0,
+        x: -45,
+        duration: 0.9
+    });
+
+    intro.from(".btf-product-image-wrap", {
+        opacity: 0,
+        scale: 0.82,
+        y: 25,
+        duration: 1.1
+    }, "-=0.6");
+
+    intro.from(".btf-product-selector .btf-category", {
+        opacity: 0,
+        x: 35,
+        stagger: 0.14,
+        duration: 0.65
+    }, "-=0.75");
+
+    intro.from(".btf-product-features .btf-feature", {
+        opacity: 0,
+        y: 20,
+        stagger: 0.12,
+        duration: 0.55
+    }, "-=0.45");
+
+}
+console.log("GSAP:", window.gsap);
 
 })();
