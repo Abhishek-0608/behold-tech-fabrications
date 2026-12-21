@@ -570,6 +570,9 @@ function initBTFProductDeck() {
 
     // Update lower-left product information
     function updateInfo(index) {
+      cards.forEach((card, i) => {
+    card.classList.toggle("is-active", i === index);
+});
 
         const card = cards[index];
 
@@ -654,26 +657,39 @@ function initBTFProductDeck() {
     // Single timeline for all products
     const timeline = gsap.timeline({
 
-        scrollTrigger: {
-            id: "btf-product-deck",
-            trigger: stage,
-            start: "top top",
-            end: () => "+=" + (total - 1) * window.innerHeight * 0.65,
-            pin: true,
-            scrub: 1.5,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
+        
+scrollTrigger: {
+    id: "btf-product-deck",
+    trigger: stage,
+    start: "top top",
 
-            onUpdate: self => {
+    // Give each product more scrolling space on mobile
+    end: () => "+=" + (total - 1) * window.innerHeight *
+        (window.innerWidth <= 768 ? 0.85 : 0.65),
 
-                const index = Math.min(
-                    total - 1,
-                    Math.round(self.progress * (total - 1))
-                );
+    pin: true,
 
-                updateInfo(index);
-            }
-        }
+    // More responsive movement on mobile
+   scrub: window.innerWidth <= 768 ? 0.3 : 1,
+
+    anticipatePin: 2,
+    invalidateOnRefresh: true,
+
+
+onUpdate: self => {
+
+    // Calculate the active product without skipping Product 01
+    const index = Math.min(
+        total - 1,
+        Math.floor(self.progress * (total - 1) + 0.15)
+    );
+
+    // Update active product and its information
+    updateInfo(index);
+}
+
+}
+
     });
 
     // Bring each next product smoothly to the front
