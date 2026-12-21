@@ -62,145 +62,132 @@
        CHANGE FEATURED PRODUCT
     ====================================== */
 
-    function showProduct(index) {
+   
+function showProduct(index) {
 
-        currentIndex =
-            (index + products.length) % products.length;
+    currentIndex =
+        (index + products.length) % products.length;
 
-        const product = products[currentIndex];
+    const product = products[currentIndex];
+    selectedProduct = product.key;
 
-        selectedProduct = product.key;
+    // Update counter
+    if (count) {
+        count.textContent =
+            String(currentIndex + 1).padStart(2, "0");
+    }
 
-        // Update counter
-        if (count) {
-            count.textContent =
-                String(currentIndex + 1).padStart(2, "0");
-        }
+    // Update progress
+    if (progress) {
+        progress.style.width =
+            ((currentIndex + 1) / products.length * 100) + "%";
+    }
 
-        // Update progress
-        if (progress) {
-            progress.style.width =
-                ((currentIndex + 1) / products.length * 100) + "%";
-        }
+    // Update active category
+    categories.forEach((category, i) => {
+        const active = i === currentIndex;
 
-        // Update active category
-        categories.forEach((category, i) => {
+        category.classList.toggle("active", active);
+        category.setAttribute("aria-pressed", String(active));
+    });
 
-            const active = i === currentIndex;
+    // Stop previous animation
+    if (productTimeline) {
+        productTimeline.kill();
+        productTimeline = null;
+    }
 
-            category.classList.toggle("active", active);
+    const updateProduct = () => {
+        mainImage.src = product.image;
+        mainImage.alt = product.alt;
 
-            category.setAttribute(
-                "aria-pressed",
-                String(active)
-            );
+        title.innerHTML = product.title;
+        description.textContent = product.description;
+    };
 
-        });
+    // Reduced motion or GSAP unavailable
+    if (
+        !window.gsap ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        updateProduct();
 
-        // Stop any previous transition
-        if (productTimeline) {
-            productTimeline.kill();
+        gsapReset();
+        return;
+    }
+
+    const gsap = window.gsap;
+
+    // Keep image dimensions controlled by CSS
+    gsap.set(mainImage, {
+        clearProps: "transform"
+    });
+
+    productTimeline = gsap.timeline({
+        onComplete: () => {
+            gsap.set(mainImage, {
+                clearProps: "transform,opacity"
+            });
+
             productTimeline = null;
         }
+    });
 
-        // Update content
-        const updateProduct = () => {
+    // Fade out old image
+    productTimeline.to(mainImage, {
+        opacity: 0,
+        duration: 0.25,
+        ease: "power1.out"
+    });
 
-            mainImage.src = product.image;
-            mainImage.alt = product.alt;
+    // Change product
+    productTimeline.call(() => {
+        updateProduct();
+    });
 
-            title.innerHTML = product.title;
-            description.textContent = product.description;
-
-        };
-
-        // Fallback if GSAP is unavailable
-        if (!window.gsap) {
-
-            updateProduct();
-
-            mainImage.classList.remove("changing");
-
-            return;
-        }
-
-        // Respect reduced-motion preferences
-        if (window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches) {
-
-            updateProduct();
-            return;
-        }
-
-        const gsap = window.gsap;
-
-        // CINEMATIC ZOOM TRANSITION
-        productTimeline = gsap.timeline({
-
-            onComplete: () => {
-                productTimeline = null;
-            }
-
-        });
-
-        // Old machine zooms out
-        productTimeline.to(mainImage, {
-
+    // Fade in new image with subtle movement
+    productTimeline.fromTo(
+        mainImage,
+        {
             opacity: 0,
-            scale: 0.78,
-            duration: 0.3,
-            ease: "power2.in"
+            y: 12
+        },
+        {
+            opacity: 1,
+            y: 0,
+            duration: 0.65,
+            ease: "power3.out",
+            clearProps: "transform,opacity"
+        }
+    );
 
-        });
+    // Animate text
+    productTimeline.fromTo(
+        [title, description],
+        {
+            opacity: 0,
+            y: 12
+        },
+        {
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            stagger: 0.07,
+            ease: "power2.out",
+            clearProps: "transform,opacity"
+        },
+        "-=0.4"
+    );
 
-        // Change machine and text
-        productTimeline.call(() => {
-
-            updateProduct();
-
-        });
-
-        // New machine zooms into position
-        productTimeline.fromTo(mainImage,
-
-            {
-                opacity: 0,
-                scale: 1.16
-            },
-
-            {
-                opacity: 1,
-                scale: 1,
-                duration: 0.75,
-                ease: "power3.out"
-            }
-
-        );
-
-        // Animate heading and description
-        productTimeline.fromTo(
-
-            [title, description],
-
-            {
-                opacity: 0,
-                y: 18
-            },
-
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.45,
-                stagger: 0.08,
-                ease: "power2.out"
-            },
-
-            "-=0.5"
-
-        );
-
+    function gsapReset() {
+        if (window.gsap) {
+            window.gsap.set(mainImage, {
+                clearProps: "transform,opacity"
+            });
+        }
     }
+}
+
 
 
     /* ======================================
@@ -340,7 +327,7 @@
         powder: {
             category: "FILLING TECHNOLOGY",
             title: "Powder Filling Machines",
-            image: "assets/images/powder-filling.png",
+            image: "assets/images/liquid-filling.png",
             description: "Powder filling machinery for controlled filling and packaging applications.",
 
             capabilities: [
