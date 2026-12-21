@@ -142,7 +142,7 @@
 }
 
 .btf-next {
-    right: 8px;
+    right: 2px;
 }
 
 .btf-carousel-arrow:hover {
@@ -159,30 +159,43 @@
 }
 
 /* ==========================================
-   TABLET
+   BTF PRODUCT IMAGE — RESPONSIVE POSITION
 ========================================== */
 
-@media (max-width: 1050px) {
+/* LAPTOP / DESKTOP */
+@media (min-width: 1051px) {
 
-    .btf-product-showcase {
-        grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 1.15fr);
+    #btfMainProductImage {
+        width: 100%;
+        max-width: 440px;
+        max-height: 480px;
+        position: relative;
+        left: 8px;
+        top: -10px;
+        object-fit: contain;
+        object-position: center;
+        transform: none !important;
     }
 
-    .btf-product-image-wrap {
-        height: 430px;
-    }
-
-    .btf-product-selector {
-        grid-column: 1 / -1;
-    }
 }
 
-/* ==========================================
-   MOBILE
-========================================== */
+/* TABLET */
+@media (min-width: 601px) and (max-width: 1050px) {
 
+    #btfMainProductImage {
+        width: 100%;
+        max-width: 340px;
+        max-height: 380px;
+        position: relative;
+        left: 0;
+        top: 0;
+        object-fit: contain;
+        transform: none !important;
+    }
+
+}
+
+/* MOBILE */
 @media (max-width: 600px) {
 
     .btf-product-showcase {
@@ -199,29 +212,27 @@
 
     .btf-product-image-wrap {
         order: 2;
+        position: relative;
         width: 100%;
         height: 320px;
+        overflow: visible;
     }
 
-    .btf-main-product-image {
-        max-width: 100%;
+    #btfMainProductImage {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: 100%;
+        max-width: 340px;
+        height: 300px;
         max-height: 300px;
+        margin: 0 auto;
+        object-fit: contain;
+        transform: none !important;
     }
 
     .btf-product-selector {
         order: 3;
         width: 100%;
     }
-
-    .btf-prev {
-        left: 2px;
-    }
-
-    .btf-next {
-        right: px;
-    }
-}
-/* Move main machine image upward */
-#btfMainProductImage {
-    transform: translate(-240px, -250px) scale(1.15)!important;
 }
