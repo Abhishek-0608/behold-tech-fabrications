@@ -922,19 +922,34 @@
 
       </div>
 
-      <div class="btf-field">
-        <label for="btfMachinery">Machinery Requirement *</label>
-        <select id="btfMachinery" name="machinery" required>
-          <option value="">Select machinery</option>
-          <option>Powder Filling Machines</option>
-          <option>Liquid Filling Machines</option>
-          <option>Tablet Counting Machines</option>
-          <option>Conveyor Systems</option>
-          <option>Fat / Chocolate Melting Machines</option>
-          <option>Custom Machinery / Automation</option>
-          <option>Other</option>
-        </select>
-      </div>
+     <select
+  name="machinery"
+  required
+  style="
+    width: 100%;
+    padding: 15px 45px 15px 18px;
+    border: 1px solid #d8e0e5;
+    border-radius: 14px;
+    background-color: #F7F6F2;
+    color: #101A35;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    box-sizing: border-box;
+  "
+>
+  <option value="" selected disabled>Select machinery</option>
+  <option>Powder Filling Machines</option>
+  <option>Liquid Filling Machines</option>
+  <option>Tablet Counting Machines</option>
+  <option>Conveyor Systems</option>
+  <option>Fat / Chocolate Melting Machines</option>
+  <option>Custom Machinery / Automation</option>
+  <option>Other</option>
+</select>
 
       <div class="btf-field">
         <label for="btfMessage">Project Requirements *</label>

@@ -491,6 +491,12 @@ function initBTFProductDeck() {
 
     gsap.registerPlugin(ScrollTrigger);
 
+    // Prevent mobile browser address-bar resizing
+// from repeatedly recalculating pinned sections.
+ScrollTrigger.config({
+    ignoreMobileResize: true
+});
+
     const sections = document.getElementById("product-sections");
 
     if (!sections || sections.querySelector(".btf-deck-stage")) return;
@@ -569,44 +575,55 @@ function initBTFProductDeck() {
     });
 
     // Update lower-left product information
-    function updateInfo(index) {
-      cards.forEach((card, i) => {
-    card.classList.toggle("is-active", i === index);
-});
 
-        const card = cards[index];
+let activeProductIndex = -1;
 
-        const newTitle = card.querySelector("h3")?.textContent || "";
-        const newDescription = card.querySelector("p")?.textContent || "";
+function updateInfo(index) {
 
-        if (title.textContent !== newTitle) {
-            gsap.to([number, title, description], {
-                opacity: 0,
-                y: 8,
-                duration: 0.16,
-                onComplete: () => {
+    if (activeProductIndex !== index) {
 
-                    number.textContent =
-                        "PRODUCT " + String(index + 1).padStart(2, "0");
-
-                    title.textContent = newTitle;
-                    description.textContent = newDescription;
-
-                    counter.textContent =
-                        String(index + 1).padStart(2, "0") +
-                        " / " + total;
-
-                    gsap.to([number, title, description], {
-                        opacity: 1,
-                        y: 0,
-                        duration: 0.28,
-                        stagger: 0.035,
-                        ease: "power2.out"
-                    });
-                }
-            });
+        if (activeProductIndex >= 0) {
+            cards[activeProductIndex].classList.remove("is-active");
         }
+
+        cards[index].classList.add("is-active");
+        activeProductIndex = index;
     }
+
+    const card = cards[index];
+
+    const newTitle = card.querySelector("h3")?.textContent || "";
+    const newDescription = card.querySelector("p")?.textContent || "";
+
+    if (title.textContent !== newTitle) {
+
+        gsap.to([number, title, description], {
+            opacity: 0,
+            y: 8,
+            duration: 0.16,
+            onComplete: () => {
+
+                number.textContent =
+                    "PRODUCT " + String(index + 1).padStart(2, "0");
+
+                title.textContent = newTitle;
+                description.textContent = newDescription;
+
+                counter.textContent =
+                    String(index + 1).padStart(2, "0") +
+                    " / " + total;
+
+                gsap.to([number, title, description], {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.28,
+                    stagger: 0.035,
+                    ease: "power2.out"
+                });
+            }
+        });
+    }
+}
 
     // Compact layered stack positions
     function stackPosition(depth, index) {
@@ -663,31 +680,26 @@ scrollTrigger: {
     trigger: stage,
     start: "top top",
 
-    // Give each product more scrolling space on mobile
-    end: () => "+=" + (total - 1) * window.innerHeight *
+    end: () => "+=" + (total - 1) *
+        window.innerHeight *
         (window.innerWidth <= 768 ? 0.85 : 0.65),
 
     pin: true,
+    pinSpacing: true,
 
-    // More responsive movement on mobile
-   scrub: window.innerWidth <= 768 ? 0.3 : 1,
+   scrub: 0.5,  
 
-    anticipatePin: 2,
+    anticipatePin: 1,
     invalidateOnRefresh: true,
 
+    onUpdate: self => {
+        const index = Math.min(
+            total - 1,
+            Math.floor(self.progress * (total - 1) + 0.15)
+        );
 
-onUpdate: self => {
-
-    // Calculate the active product without skipping Product 01
-    const index = Math.min(
-        total - 1,
-        Math.floor(self.progress * (total - 1) + 0.15)
-    );
-
-    // Update active product and its information
-    updateInfo(index);
-}
-
+        updateInfo(index);
+    }
 }
 
     });
