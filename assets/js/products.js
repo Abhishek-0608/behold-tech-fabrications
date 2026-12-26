@@ -10,7 +10,7 @@
   const productImages = {
     // Filling & Packaging
     automaticLiquidFilling: "assets/images/Automatic Liquid Filling Machine.webp",
-    powderFilling: "assets\images\powder filling machine.webp",
+    powderFilling: "assets/images/powder filling machine.webp",
     semiAutomaticFilling: "assets/images/Semi-Automatic Filling Machine.webp",
     pasteCreamFilling: "assets/images/Paste & Cream Filling Machine.webp",
 
@@ -24,7 +24,7 @@
     inclinedBeltConveyor: "assets/images/Inclined Belt Conveyor.webp",
     modularBeltConveyor: "assets/images/Modular Belt Conveyor.webp",
     screwConveyor: "assets/images/Screw Conveyor.webp",
-    telescopicConveyor: "assets\images\tele_con.webp",
+    telescopicConveyor: "assets/images/tele_con.webp",
 
     // Food Processing
     fatMeltingMachine: "assets/images/Fat Melting Machine.webp",
