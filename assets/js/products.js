@@ -9,27 +9,27 @@
 
   const productImages = {
     // Filling & Packaging
-    automaticLiquidFilling: "assets/images/Automatic Liquid Filling Machine.jpeg",
-    powderFilling: "assets/images/Powder Filling Machine.jpeg",
-    semiAutomaticFilling: "assets/images/Semi-Automatic Filling Machine.jpeg",
-    pasteCreamFilling: "assets/images/Paste & Cream Filling Machine.jpeg",
+    automaticLiquidFilling: "assets/images/Automatic Liquid Filling Machine.webp",
+    powderFilling: "assets/images/Powder Filling Machine.webp",
+    semiAutomaticFilling: "assets/images/Semi-Automatic Filling Machine.webp",
+    pasteCreamFilling: "assets/images/Paste & Cream Filling Machine.webp",
 
     // Tablet Counting
-    automaticTabletCounting: "assets/images/automaticTabletCounting.jpeg",
-    semiAutomaticTabletCounting: "assets/images/Semi-Automatic Tablet Counting Machine.jpeg",
+    automaticTabletCounting: "assets/images/automaticTabletCounting.webp",
+    semiAutomaticTabletCounting: "assets/images/Semi-Automatic Tablet Counting Machine.webp",
 
     // Conveyor Systems
-    flatBeltConveyor: "assets/images/Flat Belt Conveyor.jpeg",
-    rollerConveyor: "assets/images/Roller Conveyor.jpeg",
-    inclinedBeltConveyor: "assets/images/Inclined Belt Conveyor.jpeg",
-    modularBeltConveyor: "assets/images/Modular Belt Conveyor.jpeg",
-    screwConveyor: "assets/images/Screw Conveyor.jpeg",
-    telescopicConveyor: "assets/images/Telescopic Conveyor.jpeg",
+    flatBeltConveyor: "assets/images/Flat Belt Conveyor.webp",
+    rollerConveyor: "assets/images/Roller Conveyor.webp",
+    inclinedBeltConveyor: "assets/images/Inclined Belt Conveyor.webp",
+    modularBeltConveyor: "assets/images/Modular Belt Conveyor.webp",
+    screwConveyor: "assets/images/Screw Conveyor.webp",
+    telescopicConveyor: "assets/images/Tele_con.webp",
 
     // Food Processing
-    fatMeltingMachine: "assets/images/Fat Melting Machine.jpeg",
-    chocolateMeltingMachine: "assets/images/Chocolate Melting Machine.jpeg",
-    heatedHoldingTank: "assets/images/Heated Holding Tank.jpeg"
+    fatMeltingMachine: "assets/images/Fat Melting Machine.webp",
+    chocolateMeltingMachine: "assets/images/Chocolate Melting Machine.webp",
+    heatedHoldingTank: "assets/images/Heated Holding Tank.webp"
   };
 
 
