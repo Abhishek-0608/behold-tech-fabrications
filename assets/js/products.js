@@ -687,7 +687,7 @@ scrollTrigger: {
     pin: true,
     pinSpacing: true,
 
-   scrub: 0.5,  
+   scrub: true,  
 
     anticipatePin: 1,
     invalidateOnRefresh: true,
