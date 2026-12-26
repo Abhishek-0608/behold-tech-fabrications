@@ -437,31 +437,28 @@ img {
 }
 
 
-/* FOOTER */
-
-.footer {
-    background: #0B1429;
-    color: white;
-    padding: 45px 0;
-}
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-}
-
-.footer h3 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 15px;
-    margin-bottom: 10px;
-}
-
-.footer p {
+/* CORPORATE INFORMATION */
+.footer-corporate-info p {
     color: #AAB2C0;
     font-size: 12px;
     line-height: 1.7;
+    margin: 0;
+}
+
+.footer-corporate-info strong {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+/* CONTACT LINKS */
+.footer-contact a {
+    color: #AAB2C0;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.footer-contact a:hover {
+    color: #00B8C8;
 }
 
 
@@ -544,12 +541,6 @@ img {
     .product-image {
         height: 230px;
     }
-
-    .footer-content {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
 }
 
 /* =====================================
@@ -568,7 +559,7 @@ img {
     max-width: 1300px;
     margin: auto;
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr;
+    grid-template-columns: 1.5fr 0.8fr 0.8fr 1.3fr 1.2fr;
     gap: 40px;
     padding-bottom: 50px;
 }

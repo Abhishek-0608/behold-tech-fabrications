@@ -341,66 +341,140 @@
 
     /* FOOTER */
 
-    .contact-footer {
-      background: var(--navy);
-      color: white;
-      padding: 55px 5% 25px;
-    }
+   
+/* =================================
+   BTF SOLUTIONS FOOTER
+================================= */
 
-    .footer-inner {
-      max-width: 1200px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 35px;
+.site-footer {
+    background: #0B142B;
+    color: #fff;
+    padding: 65px 0 25px;
+}
+
+.footer-main {
+    width: min(1200px, 88%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 0.8fr 1.3fr 1.2fr;
+    gap: 35px;
+    align-items: start;
+}
+
+.footer-logo img {
+    width: 150px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.footer-brand h2 {
+    margin-top: 30px;
+    font-size: 21px;
+    line-height: 1.4;
+    color: #fff;
+}
+
+.footer-brand h2 span {
+    color: #00B8C8;
+}
+
+.footer-brand p,
+.footer-column p {
+    color: rgba(255,255,255,.65);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.footer-column h3 {
+    font-size: 15px;
+    color: #fff;
+    margin: 0 0 8px;
+}
+
+.footer-column a {
+    color: rgba(255,255,255,.68);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.footer-column a:hover {
+    color: #00B8C8;
+}
+
+.footer-corporate-info p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.footer-corporate-info strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+.footer-contact p {
+    margin: 0 0 8px;
+}
+
+.footer-contact .footer-cta {
+    margin-top: 10px;
+}
+
+.footer-cta span {
+    color: #00B8C8;
+    margin-left: 4px;
+}
+
+.footer-bottom {
+    width: min(1200px, 88%);
+    margin: 45px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: rgba(255,255,255,.5);
+    font-size: 11px;
+    flex-wrap: wrap;
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+    .footer-main {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 20px;
     }
 
     .footer-brand {
-      max-width: 370px;
+        grid-column: 1 / -1;
     }
 
-    .footer-brand img {
-      width: 65px;
-      height: 65px;
-      object-fit: contain;
-      margin-bottom: 15px;
-    }
-
-    .footer-brand p {
-      color: rgba(255,255,255,.62);
-      font-size: 13px;
-      line-height: 1.9;
-    }
-
-    .footer-links h4 {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 14px;
-    }
-
-    .footer-links a {
-      display: block;
-      margin: 13px 0;
-      color: rgba(255,255,255,.65);
-      font-size: 13px;
-    }
-
-    .footer-links a:hover {
-      color: var(--teal);
+    .footer-contact {
+        grid-column: 1 / -1;
     }
 
     .footer-bottom {
-      max-width: 1200px;
-      margin: 40px auto 0;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,.13);
-      color: rgba(255,255,255,.5);
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
+        flex-direction: column;
+        gap: 10px;
     }
+}
+
 
     /* REVEAL */
 
@@ -968,48 +1042,78 @@
 </section>
 
 
-  <!-- FOOTER -->
 
-  <footer class="contact-footer">
+<!-- FOOTER -->
+<footer class="site-footer">
 
-    <div class="footer-inner">
+    <div class="footer-main">
 
-      <div class="footer-brand">
-        <img src="assets/images/Behold Tech Fabrications Logo.svg " alt="BTF Logo">
+        <div class="footer-brand">
+            <a href="index.html" class="footer-logo">
+                <img src="assets/images/Behold Tech Fabrications Logo.svg"
+                     alt="Behold Tech Fabrications">
+            </a>
 
-        <h3>BEHOLD TECH FABRICATIONS</h3>
+            <h2>
+                Engineering solutions.<br>
+                <span>Built for industry.</span>
+            </h2>
 
-        <p>
-          Engineering dependable machinery and production
-          solutions for modern industries.
-        </p>
-      </div>
+            <p>
+                Machinery and industrial solutions designed
+                to support modern production.
+            </p>
+        </div>
 
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="solutions.html">Solutions</a>
+            <a href="products.html">Products</a>
+            <a href="industries.html">Industries</a>
+            <a href="contact.html">Get in Touch</a>
+        </div>
 
+        <div class="footer-column">
+            <h3>Explore</h3>
+            <a href="products.html">Product Range</a>
+            <a href="solutions.html">Engineering Solutions</a>
+        </div>
 
-      <div class="footer-links">
-        <h4>Explore</h4>
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="solutions.html">Solutions</a>
-        <a href="products.html">Products</a>
-      </div>
+        <div class="footer-column footer-corporate-info">
+            <h3>Corporate Information</h3>
+            <p>Rampally, Hyderabad,<br>
+               Telangana – 501302, India.</p>
+            <p><strong>GSTIN:</strong> 36FJHPA7374G1Z2</p>
+            <p><strong>Business Constitution:</strong> Proprietorship</p>
+        </div>
 
-      <div class="footer-links">
-        <h4>Connect</h4>
-        <a href="mailto:sales@beholdworks.com">Email Us</a>
-        <a href="tel:+916301677962">Call Us</a>
-        <a href="#enquiry">Project Enquiry</a>
-      </div>
+        <div class="footer-column footer-contact">
+            <h3>Get in Touch</h3>
+            <p>Discuss a machinery requirement with our team.</p>
+            <a href="mailto:sales@beholdworks.com">
+                sales@beholdworks.com
+            </a>
+            <a class="footer-cta" href="contact.html">
+                Start an Enquiry <span>↗</span>
+            </a>
+        </div>
 
     </div>
 
     <div class="footer-bottom">
-      <span>© <span id="footer-year"></span> BEHOLD TECH FABRICATIONS. All Rights Reserved.</span>
-      <span>Built for Better Engineering.</span>
+        <p>
+            © <span id="footer-year"></span>
+            BEHOLD TECH FABRICATIONS. All rights reserved.
+        </p>
+        <p class="footer-tagline">
+            Built with precision<span>.</span>
+        </p>
     </div>
 
-  </footer>
+</footer>
+
 
   <script src="assets/js/script.js"></script>
 
